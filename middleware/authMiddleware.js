@@ -15,6 +15,12 @@ const authMiddleware = (req, res, next) => {
 
         const token = authHeader.split(" ")[1];
 
+        if (!process.env.JWT_SECRET) {
+            return res.status(500).json({
+              message: "JWT secret is not configured"
+            });
+        }
+
         // Verify JWT token
         const decoded = jwt.verify(
             token,

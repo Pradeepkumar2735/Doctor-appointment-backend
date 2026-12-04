@@ -8,6 +8,14 @@ const registerUser = async (req, res) => {
     try {
         const { name, email, password, role } = req.body;
 
+        const userRole = role || "patient";
+
+        if (!["patient", "doctor"].includes(userRole)) {
+           return res.status(400).json({
+             message: "Invalid user role"
+           });
+        }
+
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "Please fill all required fields"
@@ -28,7 +36,7 @@ const registerUser = async (req, res) => {
             name,
             email,
             password: hashedPassword,
-            role
+            role: userRole
         });
 
         res.status(201).json({

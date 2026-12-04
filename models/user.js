@@ -22,7 +22,33 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ["patient", "doctor"],
         default: "patient"
+    },
+    
+   specialization: {
+      type: String,
+      default: ""
+    },
+
+   experience: {
+      type: Number,
+      default: 0
+    },
+
+   fees: {
+      type: Number,
+      default: 0
+    },
+
+    image: {
+       type: String,
+       default: ""
+    },
+
+    about: {
+      type: String,
+      default: ""
     }
+
 
 }, { timestamps: true });
 
